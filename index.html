@@ -1,0 +1,44 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Trusted Notifications — Demo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Trusted Notifications — Demo</h1>
+      <p>Simulate events, inspect deliveries, force retries, and export sample events.</p>
+    </header>
+
+    <section class="panel">
+      <h2>Create Event</h2>
+      <form id="createForm">
+        <label>Event Type<br><input name="event_type" value="OTP"></label>
+        <label>User Identifier (phone/email)<br><input name="user_identifier" value="+919876543210"></label>
+        <label>Preferred Channel<br>
+          <select name="preferred_channel"><option>sms</option><option>email</option><option>push</option><option>inapp</option></select>
+        </label>
+        <label>Payload JSON<br><textarea name="payload">{"otp":"123456"}</textarea></label>
+        <button type="submit">Create & Send</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Latest Events</h2>
+      <div id="events"></div>
+      <div class="actions">
+        <button id="refreshBtn">Refresh</button>
+        <a href="?action=export_csv" class="btn">Export CSV</a>
+      </div>
+    </section>
+
+    <footer>
+      <small>Demo includes HMAC trust token in outbound previews.</small>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
